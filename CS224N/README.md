@@ -1,0 +1,48 @@
+# CS224N — Natural Language Processing with Deep Learning
+
+- [Stanford · Winter 2026](https://web.stanford.edu/class/cs224n/)
+
+## [Word Vectors](https://web.stanford.edu/class/cs224n/slides_w26/cs224n-2026-lecture02-wordvecs.pdf)
+
+- **WordNet** groups synonyms into sets and links them to broader concepts called hypernyms. For example, *vehicle* is a hypernym of *car*.
+- **Distributional semantics** uses the words that frequently appear near a word to infer its meaning.
+- **Word vectors** (also called embeddings or neural word representations) encode words as dense vectors. Words with similar contexts tend to have high cosine similarity.
+- **Word2vec** learns two vectors per word, one for each role in a prediction.
+  - **Skip-gram** predicts surrounding words from the center word. **CBOW** predicts the center word from surrounding words.
+  - **Softmax** converts dot products between the center vector and all context vectors into probabilities.
+  - **Training** minimizes the average negative log probability of observed context words.
+  - **Gradient** for the center vector equals the model’s probability-weighted average context vector minus the observed context vector.
+  - **Stochastic gradient descent** updates vectors using sampled windows. Subtracting the gradient moves the center vector toward the observed context and away from the model’s average prediction.
+  - **Negative sampling** trains a binary classifier to distinguish observed pairs from randomly sampled pairs, avoiding a full vocabulary sum.
+- **Count-based methods** record how often words appear together in a co-occurrence matrix.
+  - **Truncated SVD** compresses the matrix into fewer dimensions. Scaling counts first reduces the influence of very frequent words.
+  - **GloVe** learns vectors whose dot products plus bias terms approximate the logarithm of co-occurrence counts.
+- **Evaluation**
+  - **Intrinsic tests** measure word similarity or solve analogies using vector arithmetic, such as *Paris − France + Italy ≈ Rome*.
+  - **Extrinsic tests** measure how much the embeddings help a downstream task such as named entity recognition.
+
+## [Neural Network Foundations](https://web.stanford.edu/class/cs224n/slides_w26/cs224n-2026-lecture03-neuralnets.pdf)
+
+- **Named entity recognition** labels tokens as people, locations, organizations, or other categories. A window classifier concatenates neighboring embeddings into one input vector $x$. In *museums in Paris are amazing*, the surrounding words help identify *Paris* as a location.
+- **Hidden layers** learn features from the input. A layer computes $z = Wx + b$ and applies a nonlinear activation such as ReLU or tanh to get $h = f(z)$. Without nonlinearities, stacked affine layers collapse into a single affine transformation.
+- **Classification** uses softmax to turn class scores into probabilities. For a gold label $y$, the cross-entropy loss is $L = -\log p(y \mid x)$. Gradient descent can update both the classifier weights and the word embeddings.
+- **Jacobians** collect the partial derivatives of each output with respect to each input. An elementwise activation has a diagonal Jacobian because each output depends only on its corresponding input.
+- **Backpropagation** applies the chain rule across a computation graph.
+  - The **forward pass** computes the loss and saves intermediate values.
+  - The **backward pass** combines the incoming gradient with each operation’s local derivative. When a value feeds multiple branches, their gradient contributions add.
+  - For $z = Wx + b$ with column vectors and $\delta = \nabla_z L$, the gradients are $\nabla_W L = \delta x^\top$, $\nabla_b L = \delta$, and $\nabla_x L = W^\top \delta$. Each gradient has the same shape as its parameter or input.
+- **Gradient checking** compares a backpropagated derivative with a numerical estimate obtained by perturbing one parameter slightly in both directions.
+
+## [Language Models and Recurrent Neural Networks](https://web.stanford.edu/class/cs224n/slides_w26/cs224n-2026-lecture04-rnnlm.pdf)
+
+- **Language models** predict the next token given the preceding tokens. The chain rule gives the probability of a sequence as $P(x_1, \ldots, x_T) = \prod_{t=1}^T P(x_t \mid x_{<t})$.
+  - **N-gram models** estimate probabilities from counts using the previous $n-1$ tokens. Longer contexts occur less often. **Smoothing** reserves probability for unseen sequences, while **backoff** uses shorter contexts when counts are missing.
+  - **Fixed-window neural models** generalize across similar contexts using embeddings. Widening the window increases the number of weights.
+- **Recurrent neural networks (RNNs)** reuse the same weights at every step. The hidden state $h_t = \tanh(W_h h_{t-1} + W_x e_t + b)$ combines the previous state with the current embedding $e_t$. A softmax layer predicts the next token from $h_t$.
+  - **Generation** samples a token from the predicted distribution and feeds it back into the model.
+  - **Backpropagation through time** unfolds the recurrence and sums gradient contributions to shared weights across time steps.
+  - **Perplexity** equals $e^L$ for mean next-token loss $L$ measured in natural log units. Lower values indicate better predictions on the same test data with the same tokenization.
+- **Vanishing and exploding gradients** arise when repeated multiplication by Jacobians shrinks or amplifies gradients over time.
+  - Vanishing gradients make distant dependencies hard to learn. **LSTMs** use gates to control what information persists in memory.
+  - **Gradient clipping** rescales gradients whose norm exceeds a threshold, limiting the size of an update.
+- **Sequence-to-sequence translation** uses an encoder RNN to summarize the source sentence. Its final state initializes a decoder RNN that generates the translation one token at a time until it predicts an end token.
