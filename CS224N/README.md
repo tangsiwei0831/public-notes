@@ -46,3 +46,15 @@
   - Vanishing gradients make distant dependencies hard to learn. **LSTMs** use gates to control what information persists in memory.
   - **Gradient clipping** rescales gradients whose norm exceeds a threshold, limiting the size of an update.
 - **Sequence-to-sequence translation** uses an encoder RNN to summarize the source sentence. Its final state initializes a decoder RNN that generates the translation one token at a time until it predicts an end token.
+
+## [Attention and Transformers](https://web.stanford.edu/class/cs224n/slides_w26/cs224n-2026-lecture05-transformers.pdf)
+
+- **Attention in translation** lets the decoder revisit all encoder states at each step. It computes a weighted average of these states, so different source words can guide each prediction.
+- **Self-attention** derives queries, keys, and values from the same sequence. Each token’s query scores other tokens’ keys to determine how much their values contribute to its output.
+  - **Scaled dot-product attention** computes $\mathrm{softmax}(QK^\top / \sqrt{d_k})V$. Dividing by the square root of the key dimension keeps large dot products from saturating the row-wise softmax.
+  - **Multi-head attention** learns separate projections for each head, concatenates their outputs, and projects the result back to the model dimension.
+  - **Positional encodings** give the model information about token order.
+- **Transformer layers** combine attention with a feed-forward network applied independently at each position. Residual connections and layer normalization help train deep stacks.
+  - **Causal masking** blocks future positions so the decoder can train on all positions in parallel without seeing the answers.
+  - **Cross-attention** uses decoder queries with encoder keys and values.
+- **Computational cost** grows quadratically with sequence length because full self-attention scores every pair of positions.
