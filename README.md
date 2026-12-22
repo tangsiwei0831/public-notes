@@ -10,3 +10,4 @@ Stanford University · Winter 2026
 - [Neural Network Foundations](CS224N/README.md#neural-network-foundations)
 - [Language Models and Recurrent Neural Networks](CS224N/README.md#language-models-and-recurrent-neural-networks)
 - [Attention and Transformers](CS224N/README.md#attention-and-transformers)
+- [Pretraining](CS224N/README.md#pretraining)

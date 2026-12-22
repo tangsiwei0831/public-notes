@@ -58,3 +58,14 @@
   - **Causal masking** blocks future positions so the decoder can train on all positions in parallel without seeing the answers.
   - **Cross-attention** uses decoder queries with encoder keys and values.
 - **Computational cost** grows quadratically with sequence length because full self-attention scores every pair of positions.
+
+## [Pretraining](https://web.stanford.edu/class/cs224n/slides_w26/cs224n-2026-lecture07-pretraining.pdf)
+
+- **Pretraining** uses prediction tasks derived from raw text to train an entire model. The model learns contextual representations, so *bank* can have different vectors in *river bank* and *bank account*.
+- **Subword tokenization** lets a model represent unfamiliar words with familiar pieces. **Byte-pair encoding (BPE)** builds a vocabulary by repeatedly merging the most frequent adjacent pair of symbols.
+- **Pretraining objectives** determine which parts of the text the model can use to make a prediction.
+  - **Encoders (BERT)** predict masked tokens using context on both sides.
+  - **Decoders (GPT)** predict each token from the preceding tokens. Repeating this prediction generates text.
+  - **Encoder-decoder models (T5)** replace spans of text with distinct markers. The decoder generates the missing spans in order, using the markers to identify them.
+- **Fine-tuning** updates pretrained weights on task-specific examples.
+- **In-context learning** lets a model infer a task from examples in the prompt while keeping its weights fixed.
