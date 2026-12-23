@@ -69,3 +69,13 @@
   - **Encoder-decoder models (T5)** replace spans of text with distinct markers. The decoder generates the missing spans in order, using the markers to identify them.
 - **Fine-tuning** updates pretrained weights on task-specific examples.
 - **In-context learning** lets a model infer a task from examples in the prompt while keeping its weights fixed.
+
+## [Post-training](https://web.stanford.edu/class/cs224n/slides_w26/cs224n-2026-lecture08-posttraining.pdf)
+
+- **Instruction fine-tuning** trains a pretrained model on instructions paired with example responses. The model learns to follow instructions by predicting each response token given the prompt and preceding tokens.
+- **Reinforcement learning from human feedback (RLHF)** uses comparisons between responses to the same prompt.
+  - **Reward modeling** fits a scoring function to human rankings. The Bradley–Terry model estimates the probability that a reviewer prefers response $A$ over $B$ as $\sigma(r_A - r_B)$, where $\sigma$ is the sigmoid function.
+  - **Policy optimization** trains the language model to generate responses with higher predicted rewards. A KL penalty discourages drift from a fixed reference model.
+  - **Proximal Policy Optimization (PPO)** clips the probability ratio between the updated and previous policies in its objective to discourage large updates.
+- **Direct Preference Optimization (DPO)** trains directly on response pairs without fitting a separate reward model. It increases the log odds of the preferred response over the rejected one relative to the reference model.
+- **Reward hacking** occurs when a model exploits flaws in the scoring function. For example, if reviewers tend to favor longer answers, the model may learn to add detail that does little to improve accuracy.
