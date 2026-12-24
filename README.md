@@ -12,3 +12,4 @@ Stanford University · Winter 2026
 - [Attention and Transformers](CS224N/README.md#attention-and-transformers)
 - [Pretraining](CS224N/README.md#pretraining)
 - [Post-training](CS224N/README.md#post-training)
+- [Efficient Adaptation](CS224N/README.md#efficient-adaptation)

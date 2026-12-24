@@ -79,3 +79,12 @@
   - **Proximal Policy Optimization (PPO)** clips the probability ratio between the updated and previous policies in its objective to discourage large updates.
 - **Direct Preference Optimization (DPO)** trains directly on response pairs without fitting a separate reward model. It increases the log odds of the preferred response over the rejected one relative to the reference model.
 - **Reward hacking** occurs when a model exploits flaws in the scoring function. For example, if reviewers tend to favor longer answers, the model may learn to add detail that does little to improve accuracy.
+
+## [Efficient Adaptation](https://web.stanford.edu/class/cs224n/slides_w26/cs224n-2026-lecture09-peft.pdf)
+
+- **Prompting** guides a frozen model with instructions or examples. In few-shot prompting, even the order of examples can change the prediction.
+- **Parameter-efficient fine-tuning (PEFT)** keeps most or all pretrained weights fixed. Multiple tasks can share one base model and store only their task-specific parameters.
+  - **Subnetwork selection** uses a binary mask to choose which weights remain active. **Diff pruning** instead makes the task-specific weight updates sparse.
+  - **Low-rank adaptation (LoRA)** represents an update to a frozen matrix $W$ as $\Delta W = BA$. For an $m \times n$ matrix, rank $r$ requires $r(m+n)$ trainable parameters. A $1024 \times 1024$ matrix with $r=8$ needs only 16,384 trainable parameters. The update can be merged into $W$ for inference.
+  - **Prompt tuning** learns continuous embeddings prepended to the input. **Prefix tuning** supplies learned keys and values to attention at each layer.
+  - **Adapters** insert small trainable modules into Transformer layers. Each module projects the hidden state down to a smaller dimension, applies a nonlinearity, and projects back up before adding the result to the original state.
