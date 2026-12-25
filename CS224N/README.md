@@ -88,3 +88,14 @@
   - **Low-rank adaptation (LoRA)** represents an update to a frozen matrix $W$ as $\Delta W = BA$. For an $m \times n$ matrix, rank $r$ requires $r(m+n)$ trainable parameters. A $1024 \times 1024$ matrix with $r=8$ needs only 16,384 trainable parameters. The update can be merged into $W$ for inference.
   - **Prompt tuning** learns continuous embeddings prepended to the input. **Prefix tuning** supplies learned keys and values to attention at each layer.
   - **Adapters** insert small trainable modules into Transformer layers. Each module projects the hidden state down to a smaller dimension, applies a nonlinearity, and projects back up before adding the result to the original state.
+
+## [RAG and Language Agents](https://web.stanford.edu/class/cs224n/slides_w26/cs224n-2026-lecture10-rag-agents.pdf)
+
+- **Retrieval-augmented generation (RAG)** retrieves passages from an external collection and gives them to a language model as context for answering a question.
+  - **Lexical retrieval** ranks passages by matching query terms. **Dense passage retrieval (DPR)** compares learned question and passage vectors, so it can find relevant passages even when the wording differs.
+  - Retrieving more passages increases the chance of finding evidence, but irrelevant passages can distract the model. Retrieval accuracy and answer accuracy can therefore diverge.
+- **Language agents** use a model to choose actions, observe their results, and revise a plan. For example, an agent comparing prices can search two stores, check shipping fees, and call a calculator to compare totals.
+  - **ReAct** interleaves reasoning with actions and observations. **Reflexion** stores lessons from feedback to guide later attempts.
+  - **Memory** can store past experiences (episodic), facts (semantic), or reusable skills (procedural).
+  - **Tool use** requires choosing a tool, supplying valid arguments, and interpreting the result.
+- **Agent evaluation** can check whether the environment reached the intended state. Open-ended tasks may also need human judgment because several action sequences can succeed.

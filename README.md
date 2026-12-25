@@ -13,3 +13,4 @@ Stanford University · Winter 2026
 - [Pretraining](CS224N/README.md#pretraining)
 - [Post-training](CS224N/README.md#post-training)
 - [Efficient Adaptation](CS224N/README.md#efficient-adaptation)
+- [RAG and Language Agents](CS224N/README.md#rag-and-language-agents)
