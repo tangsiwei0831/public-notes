@@ -99,3 +99,14 @@
   - **Memory** can store past experiences (episodic), facts (semantic), or reusable skills (procedural).
   - **Tool use** requires choosing a tool, supplying valid arguments, and interpreting the result.
 - **Agent evaluation** can check whether the environment reached the intended state. Open-ended tasks may also need human judgment because several action sequences can succeed.
+
+## [Evaluation](https://web.stanford.edu/class/cs224n/slides_w26/cs224n-2026-lecture11-evaluation.pdf)
+
+- **Benchmark design** starts with the capability a test should measure. MMLU covers many subjects, while HANS tests whether models rely on shortcuts in natural language inference.
+  - **Spurious correlations** let models score well for the wrong reason. For example, *the dog chased the cat* and *the cat chased the dog* share every word, yet neither sentence implies the other.
+- **Automatic metrics** depend on the range of valid answers.
+  - **Exact match** works for fixed answer choices. For free-form text, word overlap can penalize valid paraphrases. **BERTScore** compares contextual token embeddings to capture semantic similarity.
+  - **Vendi Score** measures diversity within a set of outputs. **MAUVE** compares the distributions of generated and human-written text.
+- **Preference evaluation** asks judges to compare responses. Chatbot Arena collects human votes on anonymous model outputs. **LLM judges** can apply a rubric at scale, but their judgments can depend on response order.
+- **Data contamination** occurs when training data includes test examples, making memorization hard to distinguish from generalization.
+- **Goodhart’s law** explains why optimizing a benchmark score can weaken its usefulness as a measure of the underlying skill.
